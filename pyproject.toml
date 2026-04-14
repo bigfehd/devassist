@@ -1,0 +1,37 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "devassist"
+version = "1.0.0"
+description = "Production-grade AI-powered CLI developer tool"
+readme = "README.md"
+requires-python = ">=3.12"
+authors = [{name = "DevAssist Team"}]
+license = {text = "MIT"}
+dependencies = [
+    "click>=8.1.0",
+    "rich>=13.0.0",
+    "anthropic>=0.28.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0",
+    "flake8>=6.0",
+    "pytest-cov>=4.0",
+]
+
+[project.scripts]
+devassist = "devassist.cli:main"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages]
+find = {where = ["src"]}
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
